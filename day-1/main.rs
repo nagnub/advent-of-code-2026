@@ -2,28 +2,35 @@ use std::fs;
 use std::collections::HashMap;
 use std::cmp::Reverse;
 
-fn main() {
+fn convert_input_to_integer_vector(input: &str) -> Vec<u32> {
     
-    let numbers: String = fs::read_to_string("./inputs/puzzle_input.txt").expect("error reading numbers");
+    let numbers: String = fs::read_to_string(input).expect("error reading numbers");
     let split_numbers = numbers.split("\n");
-
+    
     let mut int_numbers = Vec::new();
-
+    
     for i in split_numbers {
         let integer = i.parse::<u32>().unwrap();
         int_numbers.push(integer);
     }
 
+    return int_numbers;
+}
+
+fn main() {
+    
+    let numbers = convert_input_to_integer_vector("./inputs/puzzle_input.txt");
+
     let mut hashed_numbers = HashMap::new();
-    for i in int_numbers {
+    for i in numbers {
         
-        //Om värdet finns, då ska vi räkna upp
+        //If the value exsists, count up
         if hashed_numbers.contains_key(&i) { 
             if let Some(x) = hashed_numbers.get_mut(&i) {
                 *x = &*x+1;
             }
         }
-        //Om det inte finns så ska vi lägga in värdet med count = 1
+        //If not add the value to the hash map with value 1
         else {
             hashed_numbers.insert(i, 1);
         }
@@ -35,8 +42,10 @@ fn main() {
         numbers_and_counts.push((k, v));
     }
 
+    // Sort the vector of tuples looking at the value in descending order
     numbers_and_counts.sort_by_key(|(_k, v)| Reverse(*v));
 
+    // Multiply the top 3 numbers
     let mut value = 1;
     for (k, _v) in numbers_and_counts.into_iter().take(3) {
         value = value*k;
