@@ -17,6 +17,15 @@ fn convert_input_to_integer_vector(input: &str) -> Vec<u32> {
     return int_numbers;
 }
 
+fn multiply_values_in_integer_tuple_vector(vector: &Vec<(u32,u32)>, take: usize) -> u32 {
+    let mut value = 1;
+    for (k, _v) in vector.clone().into_iter().take(take) {
+        value = value*k;
+    }
+
+    return value;
+}
+
 fn main() {
     
     let numbers = convert_input_to_integer_vector("./inputs/puzzle_input.txt");
@@ -46,10 +55,16 @@ fn main() {
     numbers_and_counts.sort_by_key(|(_k, v)| Reverse(*v));
 
     // Multiply the top 3 numbers
-    let mut value = 1;
-    for (k, _v) in numbers_and_counts.into_iter().take(3) {
-        value = value*k;
-    }
-    println!("Result: {:?}", value);
+
+    let value = multiply_values_in_integer_tuple_vector(&numbers_and_counts, 3);
+
+    println!("Result part 1: {:?}", value);
+
+    //Part 2
+    //Sort the other way
+    numbers_and_counts.sort_by_key(|(_k, v)| *v);
+    let value = multiply_values_in_integer_tuple_vector(&numbers_and_counts, 3);
     
+    println!("Result part 2: {:?}", value);
+
 }
