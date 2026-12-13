@@ -1,7 +1,7 @@
 # AOC Day 1
 ### Compile 
 ```bash
-rustc main..rs
+rustc main.rs
 ```
 ### Run
 ```
